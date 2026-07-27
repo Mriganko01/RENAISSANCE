@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENAISSANCE | Neo-Revival Apparel Co.</title>
+    <!-- Google Fonts for Gen-Z Streetwear Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES & BASE STYLES */
+        :root {
+            --bg-main: #0a0a0c;
+            --bg-card: #121216;
+            --accent-purple: #8b5cf6;
+            --accent-neon: #a855f7;
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            padding-bottom: 70px; /* Space for mobile sticky nav */
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-neon);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .search-bar {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: #fff;
+            outline: none;
+            font-size: 0.85rem;
+            width: 180px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px var(--accent-glow);
+            width: 220px;
+        }
+
+        .cart-icon {
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: var(--accent-purple);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(to bottom, rgba(10,10,12,0.3), var(--bg-main)), 
+                        url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-neon));
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.7);
+        }
+
+        /* SECTION TITLES */
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 4rem 2rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255,255,255,0.1), transparent);
+        }
+
+        /* CATEGORY GRID */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            padding: 0 2rem;
+        }
+
+        .category-card {
+            position: relative;
+            height: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,12,0.95), transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .category-overlay h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* PRODUCT DISPLAY GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .product-image-wrap {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            background-color: #1a1a20;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-image.hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+
+        .product-card:hover .product-image.hover-img {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--accent-neon);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart-btn {
+            margin-top: 0.5rem;
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* CUSTOMISATION FEATURE BANNER */
+        .custom-banner {
+            margin: 5rem 2rem;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(18, 18, 22, 0.9)), 
+                        url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1600&auto=format&fit=crop') center/cover;
+            border: 1px solid var(--accent-purple);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .custom-banner h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .custom-banner p {
+            color: var(--text-muted);
+            max-width: 500px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #050507;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-neon);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+        }
+
+        /* MOBILE STICKY NAVIGATION */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 0;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .mobile-nav a {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .mobile-nav a.active {
+            color: var(--accent-neon);
+        }
+
+        /* MEDIA QUERIES FOR RESPONSIVENESS */
+        @media (max-width: 768px) {
+            header nav {
+                display: none; /* Hide main desktop nav on mobile */
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                margin: 3rem 1rem 1.5rem;
+            }
+
+            .category-grid, .product-grid {
+                padding: 0 1rem;
+            }
+
+            .search-bar {
+                width: 140px;
+            }
+
+            .custom-banner h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP HEADER / NAVIGATION -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">RENAISSANCE</div>
+            <div class="tagline">Neo-Revival Apparel Co.</div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#shoes">Shoes & Kicks</a></li>
+                <li><a href="#tees">Tees & Shirts</a></li>
+                <li><a href="#custom">Customisable Gear</a></li>
+                <li><a href="#superhero">Superhero Collection</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <input type="text" class="search-bar" placeholder="Search gear...">
+            <div class="cart-icon">
+                🛒 <span class="cart-badge">2</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>NEW AGE STREETWEAR</h1>
+        <p>Clothing for the new age. Explore custom kicks, pop-culture drops, and oversized graphic apparel.</p>
+        <button class="cta-btn">SHOP THE COLLECTION</button>
+    </section>
+
+    <!-- CATEGORY GRID -->
+    <h2 class="section-title">Explore Categories</h2>
+    <section class="category-grid">
+        <div class="category-card" style="background-image: url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=800&auto=format&fit=crop');" id="shoes">
+            <div class="category-overlay">
+                <h3>Shoes & Kicks</h3>
+            </div>
+        </div>
+        <div class="category-card" style="background-image: url('https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=800&auto=format&fit=crop');" id="tees">
+            <div class="category-overlay">
+                <h3>Tees & Shirts</h3>
+            </div>
+        </div>
+        <div class="category-card" style="background-image: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop');" id="custom">
+            <div class="category-overlay">
+                <h3>Custom Studio</h3>
+            </div>
+        </div>
+        <div class="category-card" style="background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop');" id="superhero">
+            <div class="category-overlay">
+                <h3>Superhero Drops</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT DISPLAY GRID -->
+    <h2 class="section-title">Trending Drops</h2>
+    <section class="product-grid">
+        
+        <!-- Product Card 1 -->
+        <div class="product-card">
+            <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop" alt="Aesthetic Avengers Tee Main" class="product-image">
+                <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?q=80&w=600&auto=format&fit=crop" alt="Aesthetic Avengers Tee Detail" class="product-image hover-img">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Tees & Shirts</span>
+                <div class="product-title">Vintage 'Aesthetic Avengers' Graphic Tee</div>
+                <button class="add-to-cart-btn">Add To Cart</button>
+            </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card">
+            <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" alt="Stark Tech Sneaker Main" class="product-image">
+                <img src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?q=80&w=600&auto=format&fit=crop" alt="Stark Tech Sneaker Detail" class="product-image hover-img">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Superhero Kicks</span>
+                <div class="product-title">Iron Man 'Stark Tech' High-Tops</div>
+                <button class="add-to-cart-btn">Add To Cart</button>
+            </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card">
+            <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=600&auto=format&fit=crop" alt="Spider-Man High-Tops Main" class="product-image">
+                <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=600&auto=format&fit=crop" alt="Spider-Man High-Tops Detail" class="product-image hover-img">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Superhero Kicks</span>
+                <div class="product-title">Spider-Man 'NYC Slinger' High-Tops</div>
+                <button class="add-to-cart-btn">Add To Cart</button>
+            </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="product-card">
+            <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=600&auto=format&fit=crop" alt="Batman Low-Tops Main" class="product-image">
+                <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=600&auto=format&fit=crop" alt="Batman Low-Tops Detail" class="product-image hover-img">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Shoes & Kicks</span>
+                <div class="product-title">Batman 'Gotham Guardian' Low-Tops</div>
+                <button class="add-to-cart-btn">Add To Cart</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CUSTOMISATION INTERACTIVE FEATURE BANNER -->
+    <section class="custom-banner">
+        <h2>Design Your Own Kicks & Tees</h2>
+        <p>Step into the studio. Pick your base, select custom colors, apply high-impact badges, and print your personal statement.</p>
+        <button class="cta-btn">ENTER CUSTOM STUDIO</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>RENAISSANCE</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
+                    Clothing for the New Age. Blending urban culture, custom footwear, and iconic streetwear graphics.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#shoes">Shoes & Kicks</a></li>
+                    <li><a href="#tees">Tees & Shirts</a></li>
+                    <li><a href="#custom">Customisable Studio</a></li>
+                    <li><a href="#superhero">Superhero Collection</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Shipping & Returns Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Twitter/X</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 RENAISSANCE Apparel Co. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE NAVIGATION -->
+    <nav class="mobile-nav">
+        <a href="#" class="active">
+            <span>🏠</span>
+            Home
+        </a>
+        <a href="#shoes">
+            <span>👟</span>
+            Kicks
+        </a>
+        <a href="#tees">
+            <span>👕</span>
+            Tees
+        </a>
+        <a href="#custom">
+            <span>🎨</span>
+            Custom
+        </a>
+        <a href="#">
+            <span>🛒</span>
+            Cart
+        </a>
+    </nav>
+
+</body>
+</html>
